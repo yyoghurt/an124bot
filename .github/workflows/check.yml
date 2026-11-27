@@ -1,7 +1,7 @@
 name: Check An-124 Near Singapore
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/20 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
           python3 - << 'EOF'
           import os, urllib.request, urllib.parse, json, itertools
 
-          url = "https://" + "opensky-network.org/api/states/all?lamin=0.0&lomin=101.5&lamax=3.5&lomax=106.0"
+          url = "https://" + "opensky-network.org/api/states/all?lamin=-13.0&lomin=86.0&lamax=16.0&lomax=120.0"
           req = urllib.request.urlopen(url, timeout=20)
           data = json.loads(req.read().decode("utf-8"))
 
@@ -45,7 +45,7 @@ jobs:
           EOF
 
       - name: Keep workflow active
-        if: github.event.schedule == '*/15 * * * *'
+        if: github.event.schedule == '*/20 * * * *'
         run: |
           if [ "$(date +%d)" = "01" ] && [ "$(date +%H)" = "00" ]; then
             git config user.name "github-actions[bot]"
