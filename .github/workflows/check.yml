@@ -19,7 +19,7 @@ jobs:
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           DATA=$(curl -sf "https://airplanes.live" || curl -sf "https://adsb.lol")
-          MATCH=$(echo "$DATA" | jq -r '.ac[]? | select(.t == "A124") | "\(.r // "Unknown Reg") | Alt: \(.alt_baro // "Ground")ft | https://airplanes.live\(.hex)"')
+          MATCH=$(echo "$DATA" | jq -r '.ac[]? | select(.t == "A21N") | "\(.r // "Unknown Reg") | Alt: \(.alt_baro // "Ground")ft | https://airplanes.live\(.hex)"')
           if [ -n "$MATCH" ]; then
             MSG="🚨 Antonov An-124 detected near Changi!%0A$MATCH"
             curl -s -X POST "https://telegram.org{TOKEN}/sendMessage" -d "chat_id=${CHAT_ID}" -d "text=${MSG}"
