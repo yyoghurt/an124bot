@@ -1,7 +1,7 @@
 name: Check Planes Near Singapore
 on:
   schedule:
-    - cron: '*/20 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -91,7 +91,7 @@ jobs:
               icao = str(next(itertools.islice(s, 0, 1), "") or "").lower().strip()
               callsign = str(next(itertools.islice(s, 1, 2), "") or "Unknown").strip()
               # TEST MODE: Change startswith("76") to (icao in targets) after testing!
-              if icao in targets:
+              if icao.startswith("76"):
                   hits.append(f"✈️ {targets.get(icao, icao)} | {callsign} - " + "https://" + f"globe.airplanes.live/?icao={icao}")
 
           if hits:
@@ -102,7 +102,7 @@ jobs:
           EOF
 
       - name: Keep workflow active
-        if: github.event.schedule == '*/20 * * * *'
+        if: github.event.schedule == '*/15 * * * *'
         run: |
           if [ "$(date +%d)" = "01" ]; then
             git config user.name "github-actions[bot]"
