@@ -21,7 +21,7 @@ jobs:
           P1="api.airplanes.live/v2/point/1.35/103.99/250"
           P2="api.adsb.lol/v2/point/1.35/103.99/250"
           DATA=$(curl -sf -A "Mozilla/5.0" "https://${P1}" || curl -sf -A "Mozilla/5.0" "https://${P2}")
-          MATCH=$(echo "$DATA" | jq -r '.ac[]? | select(.t == "A320") | "\(.r // "Unknown Reg") | Alt: \(.alt_baro // "Ground")ft | https://airplanes.live\(.hex)"')
+          MATCH=$(echo "$DATA" | jq -r '.ac[]? | select(.t == "A21N") | "\(.r // "Unknown Reg") | Alt: \(.alt_baro // "Ground")ft | https://airplanes.live\(.hex)"')
           if [ -n "$MATCH" ]; then
             TG="api.telegram.org/bot${TOKEN}/sendMessage"
             MSG="🚨 Aircraft detected near Changi!%0A$MATCH"
