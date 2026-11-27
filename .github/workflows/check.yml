@@ -1,4 +1,4 @@
-name: Check An-124 Near Singapore
+name: Check Planes Near Singapore
 on:
   schedule:
     - cron: '*/20 * * * *'
@@ -25,7 +25,35 @@ jobs:
           req = urllib.request.urlopen(url, timeout=20)
           data = json.loads(req.read().decode("utf-8"))
 
-          targets = {"50801b", "50801c", "50801d", "50801f", "508003", "50803c", "50803d", "508001"}
+          targets = {
+              "50801b": "Antonov An-124 (UR-82007)",
+              "50801c": "Antonov An-124 (UR-82008)",
+              "50801d": "Antonov An-124 (UR-82009)",
+              "50801f": "Antonov An-124 (UR-82027)",
+              "508003": "Antonov An-124 (UR-82029)",
+              "50803c": "Antonov An-124 (UR-82072)",
+              "50803d": "Antonov An-124 (UR-82073)",
+              "508001": "Antonov An-124 (UR-ZYD)",
+              "a24b3a": "Boeing 747 Dreamlifter (N747BC)",
+              "aa5a91": "Boeing 747 Dreamlifter (N780BA)",
+              "a9a43d": "Boeing 747 Dreamlifter (N718BA)",
+              "a04c61": "Boeing 747 Dreamlifter (N249BA)",
+              "adfdf8": "US Air Force One VC-25A (82-8000)",
+              "adfdf9": "US Air Force One VC-25A (92-9000)",
+              "adfeb3": "USAF E-4B Nightwatch (73-1676)",
+              "adfeb4": "USAF E-4B Nightwatch (73-1677)",
+              "adfeb5": "USAF E-4B Nightwatch (74-0787)",
+              "adfeb6": "USAF E-4B Nightwatch (75-0125)",
+              "8953df": "Brunei Gov 747-8 (V8-BKH)",
+              "48448c": "Equatorial Guinea Gov 777-200LR (P4-SKN)",
+              "3c4b2e": "Lufthansa 747-8 100th Anniv (D-ABYN)",
+              "3c65a8": "Lufthansa A380 100th Anniv (D-AIMH)",
+              "3c670c": "Lufthansa A350-900 100th Anniv (D-AIXL)",
+              "3c4921": "Lufthansa A350-1000 100th Anniv (D-AIFA)",
+              "3c4b35": "Lufthansa 787-9 100th Anniv (D-ABPU)",
+              "780aad": "Cathay Pacific A350-900 80th Anniv (B-LRJ)"
+              }
+              
           token = os.environ.get("TOKEN", "")
           chat_id = os.environ.get("CHAT_ID", "")
 
@@ -35,7 +63,7 @@ jobs:
               callsign = str(next(itertools.islice(s, 1, 2), "") or "Unknown").strip()
               # TEST MODE: Change startswith("76") to (icao in targets) after testing!
               if icao in targets:
-                  hits.append(f"{callsign} (ICAO: {icao}) - https://airplanes.live{icao}")
+                  hits.append(f"✈️ {targets.get(icao, icao)} | {callsign} - " + "https://" + f"globe.airplanes.live/?icao={icao}")
 
           if hits:
               msg = "🚨 Aircraft near Changi:\n" + "\n".join(itertools.islice(hits, 5))
