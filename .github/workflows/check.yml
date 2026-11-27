@@ -13,20 +13,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check Unfiltered Radar API for A124
+      - name: Check OpenSky Radar
         env:
           TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          P1="api.airplanes.live/v2/point/1.35/103.99/250"
-          P2="api.adsb.lol/v2/point/1.35/103.99/250"
-          DATA=$(curl -sf -A "Mozilla/5.0" "https://${P1}" || curl -sf -A "Mozilla/5.0" "https://${P2}")
-          MATCH=$(echo "$DATA" | jq -r '.ac[]? | select(.t == "A21N") | "\(.r // "Unknown Reg") | Alt: \(.alt_baro // "Ground")ft | https://airplanes.live\(.hex)"')
-          if [ -n "$MATCH" ]; then
-            TG="api.telegram.org/bot${TOKEN}/sendMessage"
-            MSG="🚨 Aircraft detected near Changi!%0A$MATCH"
-            curl -s -X POST "https://${TG}" -d "chat_id=${CHAT_ID}" -d "text=${MSG}"
-          fi
+          python3 - << 'EOF'
+          import os, urllib.request, urllib.parse, json, itertools
+
+          url = "https://" + "opensky-network.org/api/states/all?lamin=0.0&lomin=101.5&lamax=3.5&lomax=106.0"
+          req = urllib.request.urlopen(url, timeout=20)
+          data = json.loads(req.read().decode("utf-8"))
+
+          targets = {"50801b", "50801c", "50801d", "50801f", "508003", "50803c", "50803d", "508001"}
+          token = os.environ.get("TOKEN", "")
+          chat_id = os.environ.get("CHAT_ID", "")
+
+          hits = []
+          for s in (data.get("states") or []):
+              icao = str(next(itertools.islice(s, 0, 1), "") or "").lower().strip()
+              callsign = str(next(itertools.islice(s, 1, 2), "") or "Unknown").strip()
+              # TEST MODE: Change startswith("76") to (icao in targets) after testing!
+              if icao.startswith("76"):
+                  hits.append(f"{callsign} (ICAO: {icao}) - https://airplanes.live{icao}")
+
+          if hits:
+              msg = "🚨 Aircraft near Changi:\n" + "\n".join(itertools.islice(hits, 5))
+              tg_url = "https://" + f"api.telegram.org/bot{token}/sendMessage"
+              payload = urllib.parse.urlencode({"chat_id": chat_id, "text": msg}).encode()
+              urllib.request.urlopen(tg_url, data=payload)
+          EOF
 
       - name: Keep workflow active
         if: github.event.schedule == '*/15 * * * *'
