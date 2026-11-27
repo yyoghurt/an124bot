@@ -91,7 +91,7 @@ jobs:
               icao = str(next(itertools.islice(s, 0, 1), "") or "").lower().strip()
               callsign = str(next(itertools.islice(s, 1, 2), "") or "Unknown").strip()
               # TEST MODE: Change startswith("76") to (icao in targets) after testing!
-              if icao.startswith("76"):
+              if icao in targets:
                   hits.append(f"✈️ {targets.get(icao, icao)} | {callsign} - " + "https://" + f"globe.airplanes.live/?icao={icao}")
 
           if hits:
