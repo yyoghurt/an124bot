@@ -52,7 +52,19 @@ jobs:
               "3c670c": "Lufthansa A350-900 100th Anniv (D-AIXL)",
               "3c4921": "Lufthansa A350-1000 100th Anniv (D-AIFA)",
               "3c4b35": "Lufthansa 787-9 100th Anniv (D-ABPU)",
-              "780aad": "Cathay Pacific A350-900 80th Anniv (B-LRJ)"
+              "780aad": "Cathay Pacific A350-900 80th Anniv (B-LRJ)",
+              "4d214a": "AirX Charter A340-300 (9H-BIG)",
+              "424267": "Las Vegas Sands A340-500 (VP-BMS)",
+              "400043": "Las Vegas Sands Boeing 747SP (VP-BLK)",
+              "424372": "Las Vegas Sands Boeing 747SP (VQ-BMS)",
+              "885336": "Royal Thai Air Force A340-500 (HS-TYV)",
+              "06a021": "Qatar Amiri Flight A340-500 (A7-HHH)",
+              "71002e": "Alpha Star A340-600 (HZ-A42)",
+              "7103b9": "Alpha Star A340-200 (HZ-SKY1)",
+              "07a201": "Kingdom of Eswatini Gov A340-300 (3DC-SDF)",
+              "3c0f0b": "Universal Sky Carrier A340-300 (D-AUSC)",
+              "3c0f21": "Universal Sky Carrier A340-600 (D-AUSY)",
+              "3c0f22": "Universal Sky Carrier A340-600 (D-AUSZ)",
               }
               
           token = os.environ.get("TOKEN", "")
