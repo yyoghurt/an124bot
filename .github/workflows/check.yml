@@ -34,7 +34,7 @@ jobs:
           access_token = json.loads(auth_req.read().decode("utf-8"))["access_token"]
 
           # 2. Query radar using your dedicated account token
-          url = "https://" + "opensky-network.org/api/states/all?lamin=-13.0&lomin=86.0&lamax=16.0&lomax=120.0"
+          url = "https://" + "opensky-network.org/api/states/all?lamin=-18.0&lomin=80.0&lamax=24.0&lomax=126.0"
           request = urllib.request.Request(url, headers={
               "User-Agent": "SG-Plane-Tracker/1.0",
               "Authorization": f"Bearer {access_token}"
