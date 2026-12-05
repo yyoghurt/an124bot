@@ -1,7 +1,5 @@
 name: Check Planes Near Singapore
 on:
-  schedule:
-    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -104,28 +102,29 @@ jobs:
               "89916d": "China Airlines A350-900 Pikachu Jet CI2 (B-18916)",
 
               # --- 5. ROYAL, PRESIDENTIAL & BILLIONAIRE WIDEBODIES ---
-              "400043": "Las Vegas Sands Boeing 747SP (VP-BLK)",
-              "89500b": "Brunei Gov 747-8 (V8-BKH)",
-              "89500a": "Brunei Gov 767-200ER (V8-MHB)",
-              "89504a": "Brunei Gov 787-8 (V8-OAS)",
-              "48448c": "Equatorial Guinea Gov 777-200LR (3C-EGE)",
-              "06a1e4": "Qatar Amiri Flight 747-8 (A7-HBJ)",
+              "4240dd": "Las Vegas Sands Boeing 747SP (VP-BLK)",
+              "8953df": "Brunei Gov 747-8 (V8-BKH)",
+              "8953c7": "Brunei Gov 767-200ER (V8-MHB)",
+              "8953e3": "Brunei Gov 787-8 (V8-OAS)",
+              "48448c": "Equatorial Guinea Gov 777-200LR (P4-SKN)",
+              "06a1e4": "Ex-Qatar Amiri Flight 747-8 (A7-HBJ)",
+              "af83f3": "USAF VC-25B Bridge Ex-Qatar 747-8 (25-3300)",
               "06a0a2": "Qatar Amiri Flight 747-8 (A7-HHE)",
-              "89605b": "Dubai Air Wing 747-400 (A6-MMM)",
-              "896114": "UAE Presidential Flight 777-300ER (A6-ALN)",
+              "8960ae": "Dubai Air Wing 747-400 (A6-MMM)",
+              "896264": "UAE Presidential Flight 777-200ER (A6-ALN)",
               "adfdf8": "US Air Force One VC-25A (82-8000)",
               "adfdf9": "US Air Force One VC-25A (92-9000)",
               "adfeb3": "USAF E-4B Nightwatch (73-1676)",
               "adfeb4": "USAF E-4B Nightwatch (73-1677)",
               "adfeb5": "USAF E-4B Nightwatch (74-0787)",
               "adfeb6": "USAF E-4B Nightwatch (75-0125)",
-              "87c001": "Japanese Air Force One 777-300ER (80-1111)",
-              "87c002": "Japanese Air Force One 777-300ER (80-1112)",
-              "71bc00": "South Korean Air Force One 747-8 (22001)",
-              "3f8515": "German Air Force A350-900 (10+01)",
-              "3f8516": "German Air Force A350-900 (10+02)",
-              "3eb1a6": "German Air Force A350-900 (10+03)",
-              "7c822e": "RAAF KC-30A VIP (A39-007)",
+              "87c002": "Japanese Air Force One 777-300ER (80-1111)",
+              "87c003": "Japanese Air Force One 777-300ER (80-1112)",
+              "71be43": "South Korean Air Force One 747-8 (22001)",
+              "3ea12c": "German Air Force A350-900 (10+01)",
+              "3f5d91": "German Air Force A350-900 (10+02)",
+              "3e854f": "German Air Force A350-900 (10+03)",
+              "7cf9c9": "RAAF KC-30A VIP (A39-007)",
 
               # --- 6. ACTIVE TRIJETS (FEDEX & WESTERN GLOBAL MD-11Fs) ---
               "a68d27": "FedEx MD-11F (N521FE)",
@@ -158,8 +157,46 @@ jobs:
               "a870e2": "FedEx MD-11F (N643FE)",
               "aa95da": "Western Global MD-11F (N781SN)",
               "aa9d48": "Western Global MD-11F (N783SN)",
+
+              # --- 7. RARE 747 FREIGHTERS (KALITTA AIR & SF AIRLINES) ---
+              "7802fd": "SF Airlines 747-400ERF (B-2422)",
+              "7802fe": "SF Airlines 747-400ERF (B-2423)",
+              "78029e": "SF Airlines 747-400ERF (B-2425)",
+              "78037c": "SF Airlines 747-400ERF (B-2426)",
+              "a954ca": "Kalitta Air 747-400F (N700CK)",
+              "a95881": "Kalitta Air 747-400BCF (N701CK)",
+              "a95c38": "Kalitta Air 747-400F (N702CK)",
+              "a9675d": "Kalitta Air 747-400F (N705CK)",
+              "a96b14": "Kalitta Air 747-400F (N706CK)",
+              "a96ecb": "Kalitta Air 747-400BCF (N707CK)",
+              "a97282": "Kalitta Air 747-400BCF (N708CK)",
+              "a97639": "Kalitta Air 747-400F (N709CK)",
+              "a97c49": "Kalitta Air 747-400F (N710CK)",
+              "a983b7": "Kalitta Air 747-400F (N712CK)",
+              "a9876e": "Kalitta Air 747-400F (N713CK)",
+              "a98edc": "Kalitta Air 747-400F (N715CK)",
+              "a99293": "Kalitta Air 747-400F (N716CK)",
+              "a9f2c6": "Kalitta Air 747-400BCF (N740CK)",
+              "a9f67d": "Kalitta Air 747-400BCF (N741CK)",
+              "a9fa34": "Kalitta Air 747-400BCF (N742CK)",
+              "aa01a2": "Kalitta Air 747-400BCF (N744CK)",
+              "aa0559": "Kalitta Air 747-400BCF (N745CK)",
+              "aa580e": "Kalitta Air 747-400F (N766CK)",
+              "aa5bc5": "Kalitta Air 747-400F (N767CK)",
+              "aa5f7c": "Kalitta Air 747-400F (N768CK)",
+              "aa9830": "Kalitta Air 747-400ERF (N782CK)",
           }
               
+          now = time.time()
+          seen = {}
+          if os.path.exists("seen.json"):
+              try:
+                  with open("seen.json", "r") as f:
+                      seen = json.load(f)
+              except Exception:
+                  seen = {}
+          seen = {k: v for k, v in seen.items() if now - v < 21600}
+
           token = os.environ.get("TOKEN", "")
           chat_id = os.environ.get("CHAT_ID", "")
 
@@ -167,25 +204,27 @@ jobs:
           for s in (data.get("states") or []):
               icao = str(next(itertools.islice(s, 0, 1), "") or "").lower().strip()
               callsign = str(next(itertools.islice(s, 1, 2), "") or "Unknown").strip()
-              # TEST MODE: Change startswith("76") to (icao in targets) after testing!
-              if icao in targets:
-                  hits.append(f"✈️ {targets.get(icao, icao)} | {callsign} - " + "https://" + f"globe.airplanes.live/?icao={icao}")
+              if icao in targets and icao not in seen:
+                  hits.append(f"✈️ {targets[icao]} | {callsign} - " + "https://" + f"globe.airplanes.live/?icao={icao}")
+                  seen[icao] = now
+
+          with open("seen.json", "w") as f:
+              json.dump(seen, f)
 
           if hits:
-              msg = "🚨 Aircraft near Changi:\n" + "\n".join(itertools.islice(hits, 5))
+              msg = "🚨 Aircraft near Changi:\n" + "\n".join(hits)
               tg_url = "https://" + f"api.telegram.org/bot{token}/sendMessage"
               payload = urllib.parse.urlencode({"chat_id": chat_id, "text": msg}).encode()
               urllib.request.urlopen(tg_url, data=payload)
           EOF
 
-      - name: Keep workflow active
-        if: github.event.schedule == '*/15 * * * *'
+      - name: Save cooldown history and keep workflow active
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@github.com"
           if [ "$(date +%d)" = "01" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
             date > last_alive.txt
             git add last_alive.txt
-            git commit -m "Keep workflow active" || exit 0
-            git push
           fi
+          git add seen.json
+          git diff --staged --quiet || (git commit -m "Update radar state" && git pull --rebase && git push)
