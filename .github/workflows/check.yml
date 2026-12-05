@@ -195,7 +195,7 @@ jobs:
                       seen = json.load(f)
               except Exception:
                   seen = {}
-          seen = {k: v for k, v in seen.items() if now - v < 21600}
+          seen = {k: v for k, v in seen.items() if now - v < 10800}
 
           token = os.environ.get("TOKEN", "")
           chat_id = os.environ.get("CHAT_ID", "")
