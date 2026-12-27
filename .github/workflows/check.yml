@@ -185,6 +185,15 @@ jobs:
               "aa5bc5": "Kalitta Air 747-400F (N767CK)",
               "aa5f7c": "Kalitta Air 747-400F (N768CK)",
               "aa9830": "Kalitta Air 747-400ERF (N782CK)",
+
+              # --- 8. MOROCCO ROYAL FLEET (747-8 & ADVANCE SUPPORT JETS) ---
+              "020130": "Morocco Gov 747-8 BBJ (CN-MBH)",
+              "02000f": "Morocco Gov 747-400 VIP (CN-RGA)",
+              "0200cc": "Morocco Gov 737-800 BBJ2 (CN-MVI)",
+              "020136": "Morocco Gov Gulfstream G650 (CN-MMH)",
+              "02012d": "Morocco Gov Gulfstream G550 (CN-MMR)",
+              "0200ac": "Morocco Gov Gulfstream G550 (CN-MMT)",
+              "020125": "Morocco Gov Avro RJ100 VIP (CN-MSM)",
           }
               
           now = time.time()
